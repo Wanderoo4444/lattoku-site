@@ -22,11 +22,14 @@
 <main class="doc">
 <h1>Contact</h1>
 <p>Questions, ideas or found a bug? Send a message and you'll get a reply by email.</p>
-<form id="contact" class="cform" method="POST" action="FORM_ENDPOINT">
+<form id="contact" class="cform" method="POST" action="https://api.web3forms.com/submit">
+<input type="hidden" name="access_key" value="52ab52ac-ddf4-4c96-b648-179ce5d59744">
+<input type="hidden" name="subject" value="New message from lattoku.eu">
+<input type="hidden" name="from_name" value="Lattoku website">
 <label><span>Your name <span class="muted">(optional)</span></span><input name="name" autocomplete="name" maxlength="100"></label>
 <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
 <label>Message<textarea name="message" rows="7" required maxlength="5000"></textarea></label>
-<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit">Send message</button>
 <p id="formNote" class="muted" role="status"></p>
 </form>
@@ -36,11 +39,11 @@
 const f = document.getElementById('contact'), note = document.getElementById('formNote');
 f.addEventListener('submit', async e => {
   e.preventDefault();
-  if (f.action.includes('FORM_ENDPOINT')) { note.textContent = 'The form is not switched on yet, please try again later.'; return; }
+  if (f.access_key.value === 'WEB3FORMS_KEY') { note.textContent = 'The form is not switched on yet, please try again later.'; return; }
   const btn = f.querySelector('button'); btn.disabled = true; note.textContent = 'Sending…';
   try {
     const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-    if (!r.ok) throw 0;
+    const j = await r.json(); if (!r.ok || !j.success) throw 0;
     f.reset(); note.textContent = 'Thanks! Your message was sent.';
   } catch { note.textContent = 'Sorry, it could not be sent. Please try again in a moment.'; }
   btn.disabled = false;
