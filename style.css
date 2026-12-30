@@ -57,3 +57,11 @@ footer p { margin: 4px 0; }
   nav { gap: 14px; font-size: 15px; }
   .bar { flex-direction: column; gap: 8px; }
 }
+.cform { display: grid; gap: 16px; margin: 26px 0; }
+.cform label { display: grid; gap: 6px; font-weight: 600; }
+.cform input, .cform textarea { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.cform input:focus, .cform textarea:focus { outline: 2px solid var(--c4); border-color: transparent; }
+.cform textarea { resize: vertical; }
+.cform button { justify-self: start; font: inherit; font-weight: 700; color: #fff; background: var(--c4); border: 0; border-radius: 12px; padding: 12px 26px; cursor: pointer; }
+.cform button:disabled { opacity: 0.6; cursor: default; }
+.cform .hp { position: absolute; left: -9999px; }
