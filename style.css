@@ -24,6 +24,8 @@ h2 { font-size: 32px; margin: 0 0 14px; }
 .cta { margin: 26px 0 12px; }
 .play { display: inline-flex; align-items: center; gap: 12px; background: #0d0f1e; border: 1px solid #4b5592; border-radius: 14px; padding: 10px 22px 10px 16px; color: white; text-decoration: none; font-size: 22px; font-weight: 700; line-height: 1.1; }
 .play svg { width: 30px; height: 30px; }
+a.play { transition: border-color .15s, transform .15s; }
+a.play:hover, a.play:focus-visible { border-color: #8f9bff; transform: translateY(-1px); }
 .play small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
 .phone img { display: block; width: 100%; height: auto; border-radius: 30px; border: 6px solid #0d0f1e; box-shadow: 0 30px 70px rgba(0,0,0,0.45), 0 0 0 1px #3b4370; }
 .hero-shot { max-width: 330px; justify-self: center; transform: rotate(2deg); }
